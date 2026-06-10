@@ -1,0 +1,940 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  /* Isolamento do escopo para não quebrar o site principal */
+  .avaliacao-wrapper {
+    --ink: #1a1a2e;
+    --ink-soft: #3d3d5c;
+    --muted: #7b7b99;
+    --border: #dcdce8;
+    --surface: #f7f7fb;
+    --white: #ffffff;
+    --accent: #2563c7;
+    --accent-soft: #e8eeff;
+    --gold: #b8860b;
+    --gold-soft: #fdf8ec;
+    --red: #c0392b;
+    --green: #1a7a4a;
+    --score-1: #e74c3c;
+    --score-2: #e67e22;
+    --score-3: #f1c40f;
+    --score-4: #2ecc71;
+    --score-5: #27ae60;
+    
+    font-family: 'Inter', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .avaliacao-wrapper *, .avaliacao-wrapper *::before, .avaliacao-wrapper *::after { 
+    box-sizing: border-box; 
+  }
+
+  /* HEADER */
+  .avaliacao-wrapper .header {
+    background: var(--ink);
+    color: white;
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--accent);
+    border-radius: 8px 8px 0 0;
+  }
+  .avaliacao-wrapper .header-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    letter-spacing: 0.3px;
+    color: white;
+    margin: 0;
+  }
+  .avaliacao-wrapper .header-left p {
+    font-size: 12px;
+    color: #9999bb;
+    margin: 4px 0 0 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .avaliacao-wrapper .badge-nota {
+    text-align: center;
+  }
+  .avaliacao-wrapper .badge-nota .score-display {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+    color: white;
+    transition: color 0.3s;
+  }
+  .avaliacao-wrapper .badge-nota .score-max {
+    font-size: 13px;
+    color: #7777aa;
+  }
+  .avaliacao-wrapper .badge-nota .grade-label {
+    margin-top: 6px;
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: #2563c7;
+    color: white;
+    transition: background 0.3s;
+  }
+
+  /* LAYOUT */
+  .avaliacao-wrapper .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* SECTION */
+  .avaliacao-wrapper .section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .avaliacao-wrapper .section-header {
+    padding: 16px 24px;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avaliacao-wrapper .section-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .avaliacao-wrapper .section-header h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.3px;
+    margin: 0;
+  }
+  .avaliacao-wrapper .section-body {
+    padding: 24px;
+  }
+
+  /* GRID IDENTIFICAÇÃO */
+  .avaliacao-wrapper .id-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .avaliacao-wrapper .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .avaliacao-wrapper .field-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .avaliacao-wrapper .field-group input, 
+  .avaliacao-wrapper .field-group textarea, 
+  .avaliacao-wrapper .field-group select {
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .avaliacao-wrapper .field-group input:focus, 
+  .avaliacao-wrapper .field-group textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .avaliacao-wrapper .field-group textarea { resize: vertical; min-height: 90px; }
+
+  /* CRITERIA BLOCK */
+  .avaliacao-wrapper .criteria-group {
+    margin-bottom: 28px;
+    padding: 20px;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .avaliacao-wrapper .criteria-group:last-child { margin-bottom: 0; }
+  .avaliacao-wrapper .criteria-group-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .avaliacao-wrapper .subtotal-badge {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .avaliacao-wrapper .criterion-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .avaliacao-wrapper .criterion-row:last-child { border-bottom: none; }
+  .avaliacao-wrapper .criterion-label {
+    flex: 1;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+  .avaliacao-wrapper .stars {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .avaliacao-wrapper .star-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .avaliacao-wrapper .star-btn:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.08); }
+  .avaliacao-wrapper .star-btn.selected-1 { background: var(--score-1); border-color: var(--score-1); color: white; }
+  .avaliacao-wrapper .star-btn.selected-2 { background: var(--score-2); border-color: var(--score-2); color: white; }
+  .avaliacao-wrapper .star-btn.selected-3 { background: var(--score-3); border-color: var(--score-3); color: var(--ink); }
+  .avaliacao-wrapper .star-btn.selected-4 { background: var(--score-4); border-color: var(--score-4); color: white; }
+  .avaliacao-wrapper .star-btn.selected-5 { background: var(--score-5); border-color: var(--score-5); color: white; }
+
+  /* PROGRESS BAR */
+  .avaliacao-wrapper .progress-bar-wrap {
+    margin-top: 10px;
+    height: 5px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .avaliacao-wrapper .progress-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+
+  /* RATING LEGEND */
+  .avaliacao-wrapper .rating-legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: var(--gold-soft);
+    border-radius: 7px;
+    margin-bottom: 20px;
+    border: 1px solid #e8d58a;
+  }
+  .avaliacao-wrapper .legend-item {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-soft);
+  }
+  .avaliacao-wrapper .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* GRADE TABLE */
+  .avaliacao-wrapper .grade-table {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .avaliacao-wrapper .grade-item {
+    padding: 10px 6px;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .avaliacao-wrapper .grade-item .grade-letter {
+    font-size: 22px;
+    font-weight: 700;
+    display: block;
+  }
+  .avaliacao-wrapper .grade-item .grade-range {
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 2px;
+    display: block;
+  }
+  .avaliacao-wrapper .grade-item .grade-desc {
+    font-size: 11px;
+    margin-top: 2px;
+    display: block;
+  }
+  .avaliacao-wrapper .grade-A { background: #e8fdf2; color: #1a7a4a; }
+  .avaliacao-wrapper .grade-B { background: #eef7ff; color: #2563c7; }
+  .avaliacao-wrapper .grade-C { background: #fffbea; color: #7a5c00; }
+  .avaliacao-wrapper .grade-D { background: #fff0ec; color: #b84b2b; }
+  .avaliacao-wrapper .grade-E { background: #fdecea; color: #c0392b; }
+  .avaliacao-wrapper .grade-item.active { border-color: currentColor; transform: scale(1.04); box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+
+  /* RECOMENDAÇÃO */
+  .avaliacao-wrapper .rec-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .avaliacao-wrapper .rec-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--white);
+    margin: 0;
+  }
+  .avaliacao-wrapper .rec-option:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .avaliacao-wrapper .rec-option.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .avaliacao-wrapper .rec-option input[type="radio"] { display: none; }
+  .avaliacao-wrapper .rec-radio {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    position: relative;
+    transition: border-color 0.15s;
+  }
+  .avaliacao-wrapper .rec-option.selected .rec-radio {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .avaliacao-wrapper .rec-option.selected .rec-radio::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: white;
+  }
+  .avaliacao-wrapper .rec-text { font-size: 13px; color: var(--ink-soft); line-height: 1.4; font-weight: normal; }
+  .avaliacao-wrapper .rec-option.selected .rec-text { color: var(--accent); font-weight: 500; }
+
+  /* ACTIONS */
+  .avaliacao-wrapper .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 28px;
+  }
+  .avaliacao-wrapper .btn {
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .avaliacao-wrapper .btn-outline {
+    background: white;
+    border: 1.5px solid var(--border);
+    color: var(--ink-soft);
+  }
+  .avaliacao-wrapper .btn-outline:hover { border-color: var(--ink-soft); }
+  .avaliacao-wrapper .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .avaliacao-wrapper .btn-primary:hover { background: #1d50a2; }
+  .avaliacao-wrapper .btn-print {
+    background: var(--ink);
+    color: white;
+  }
+  .avaliacao-wrapper .btn-print:hover { background: #2a2a44; }
+
+  /* RESULTADO MODAL */
+  .avaliacao-wrapper .result-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20,20,40,0.7);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+  }
+  .avaliacao-wrapper .result-overlay.visible { display: flex; }
+  .avaliacao-wrapper .result-card {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 460px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .avaliacao-wrapper .result-card .big-grade {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .avaliacao-wrapper .result-card .big-score {
+    font-size: 22px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .avaliacao-wrapper .result-card .big-label {
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .avaliacao-wrapper .result-card .redator-name {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .avaliacao-wrapper .result-card .close-btn {
+    margin-top: 28px;
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  }
+  .avaliacao-wrapper .result-card .close-btn:hover { background: #1d50a2; }
+  .avaliacao-wrapper .result-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+  .avaliacao-wrapper .result-breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    text-align: left;
+  }
+  .avaliacao-wrapper .rb-item {
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .avaliacao-wrapper .rb-item span { font-weight: 600; color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .avaliacao-wrapper .header { flex-direction: column; gap: 16px; padding: 20px; }
+    .avaliacao-wrapper .id-grid { grid-template-columns: 1fr; }
+    .avaliacao-wrapper .rec-options { grid-template-columns: 1fr; }
+    .avaliacao-wrapper .grade-table { grid-template-columns: repeat(3, 1fr); }
+    .avaliacao-wrapper .criterion-row { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media print {
+    .avaliacao-wrapper .actions, .avaliacao-wrapper .result-overlay { display: none !important; }
+    .avaliacao-wrapper .header { background: var(--ink) !important; -webkit-print-color-adjust: exact; }
+    .avaliacao-wrapper { background: white; }
+  }
+</style>
+
+<div class="avaliacao-wrapper">
+  <div class="header">
+    <div class="header-left">
+      <h1>Avaliação Mensal — Advogados Redatores</h1>
+      <p>Controle de Qualidade · Urbano Vitalino</p>
+    </div>
+    <div class="badge-nota">
+      <div class="score-display" id="headerScore">0</div>
+      <div class="score-max">/ 75 pontos</div>
+      <div class="grade-label" id="headerGrade">—</div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Identificação</h2>
+      </div>
+      <div class="section-body">
+        <div class="id-grid">
+          <div class="field-group">
+            <label>Equipe</label>
+            <input type="text" id="equipe" placeholder="Nome da equipe">
+          </div>
+          <div class="field-group">
+            <label>Redator</label>
+            <input type="text" id="redator" placeholder="Nome do advogado redator">
+          </div>
+          <div class="field-group">
+            <label>Mês / Ano</label>
+            <input type="month" id="mesAno">
+          </div>
+          <div class="field-group">
+            <label>Avaliador</label>
+            <input type="text" id="avaliador" placeholder="Nome do avaliador">
+          </div>
+          <div class="field-group">
+            <label>Número do Processo</label>
+            <input type="text" id="processo" placeholder="Ex: 0001234-56.2024.5.07.0001">
+          </div>
+          <div class="field-group">
+            <label>Peça Avaliada</label>
+            <input type="text" id="peca" placeholder="Ex: Contestação, Recurso, Réplica...">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Avaliação por Critérios</h2>
+      </div>
+      <div class="section-body">
+
+        <div class="rating-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--score-1)"></div> 1 – Insuficiente</div>
+          <div class="legend-dot" style="background:var(--score-2); width:10px;height:10px;border-radius:50%;flex-shrink:0"></div>
+          <div class="legend-item" style="margin-left:-10px"><div style="width:0"></div> 2 – Abaixo</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--score-3)"></div> 3 – Regular</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--score-4)"></div> 4 – Bom</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--score-5)"></div> 5 – Excelente</div>
+        </div>
+
+        <div class="criteria-group">
+          <div class="criteria-group-title">
+            2.1 · Técnica Jurídica
+            <span class="subtotal-badge" id="sub1">0 / 15</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar1" style="width:0%"></div></div>
+          <div style="height:14px"></div>
+          <div class="criterion-row">
+            <div class="criterion-label">Domínio da tese e coerência argumentativa</div>
+            <div class="stars" data-group="1" data-index="0"></div>
+          </div>
+          <div class="criterion-row">
+            <div class="criterion-label">Adequação ao caso e precisão jurídica</div>
+            <div class="stars" data-group="1" data-index="1"></div>
+          </div>
+          <div class="criterion-row">
+            <div class="criterion-label">Correta exploração dos fundamentos legais / jurisprudenciais</div>
+            <div class="stars" data-group="1" data-index="2"></div>
+          </div>
+        </div>
+
+        <div class="criteria-group">
+          <div class="criteria-group-title">
+            2.2 · Aderência aos Modelos
+            <span class="subtotal-badge" id="sub2">0 / 15</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar2" style="width:0%"></div></div>
+          <div style="height:14px"></div>
+          <div class="criterion-row">
+            <div class="criterion-label">Uso correto do modelo vigente</div>
+            <div class="stars" data-group="2" data-index="0"></div>
+          </div>
+          <div class="criterion-row">
+            <div class="criterion-label">Manutenção da linha argumentativa padrão</div>
+            <div class="stars" data-group="2" data-index="1"></div>
+          </div>
+          <div class="criterion-row">
+            <div class="criterion-label">Respeito às diretrizes do cliente e do escritório</div>
+            <div class="stars" data-group="2" data-index="2"></div>
+          </div>
+        </div>
+
+        <div class="criteria-group">
+          <div class="criteria-group-title">
+            2.3 · Qualidade da Escrita
+            <span class="subtotal-badge" id="sub3">0 / 15</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar3" style="width:0%"></div></div>
+          <div style="height:14px"></div>
+          <div class="criterion-row">
+            <div class="criterion-label">Clareza, objetividade e coesão</div>
+            <div class="stars" data-group="3" data-index="0"></div>
+          </div>
+          <div class="criterion-row">
+            <div class="criterion-label">Ausência de erros gramaticais / ortográficos</div>
+            <div class="stars" data-group="3" data-index="1"></div>
+          </div>
+          <div class="criterion-row">
+            <div class="criterion-label">Formatação adequada</div>
+            <div class="stars" data-group="3" data-index="2"></div>
+          </div>
+        </div>
+
+        <div class="criteria-group">
+          <div class="criteria-group-title">
+            2.4 · Personalização e Análise do Caso
+            <span class="subtotal-badge" id="sub4">0 / 15</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar4" style="width:0%"></div></div>
+          <div style="height:14px"></div>
+          <div class="criterion-row">
+            <div class="criterion-label">Correta leitura e utilização dos subsídios disponibilizados</div>
+            <div class="stars" data-group="4" data-index="0"></div>
+          </div>
+          <div class="criterion-row">
+            <div class="criterion-label">Impugnação de detalhes específicos do caso concreto</div>
+            <div class="stars" data-group="4" data-index="1"></div>
+          </div>
+          <div class="criterion-row">
+            <div class="criterion-label">Pertinência dos acréscimos ou supressões realizadas</div>
+            <div class="stars" data-group="4" data-index="2"></div>
+          </div>
+        </div>
+
+        <div class="criteria-group">
+          <div class="criteria-group-title">
+            2.5 · Evolução Mensal
+            <span class="subtotal-badge" id="sub5">0 / 5</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar5" style="width:0%"></div></div>
+          <div style="height:14px"></div>
+          <div class="criterion-row">
+            <div class="criterion-label">Redução de erros recorrentes · Adoção de feedbacks · Sinal de crescimento técnico</div>
+            <div class="stars" data-group="5" data-index="0"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>Nota Final</h2>
+      </div>
+      <div class="section-body">
+        <div class="grade-table">
+          <div class="grade-item grade-A" id="gradeA">
+            <span class="grade-letter">A</span>
+            <span class="grade-range">65–75</span>
+            <span class="grade-desc">Excelente</span>
+          </div>
+          <div class="grade-item grade-B" id="gradeB">
+            <span class="grade-letter">B</span>
+            <span class="grade-range">55–64</span>
+            <span class="grade-desc">Bom</span>
+          </div>
+          <div class="grade-item grade-C" id="gradeC">
+            <span class="grade-letter">C</span>
+            <span class="grade-range">45–54</span>
+            <span class="grade-desc">Abaixo do esperado</span>
+          </div>
+          <div class="grade-item grade-D" id="gradeD">
+            <span class="grade-letter">D</span>
+            <span class="grade-range">35–44</span>
+            <span class="grade-desc">Crítico</span>
+          </div>
+          <div class="grade-item grade-E" id="gradeE">
+            <span class="grade-letter">E</span>
+            <span class="grade-range">&lt; 35</span>
+            <span class="grade-desc">Inapto</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>Destaques Positivos</h2>
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label>Pontos fortes observados neste período</label>
+          <textarea id="destaques" placeholder="Descreva os pontos positivos do redator nesta avaliação..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h2>Identificação de Erros Graves</h2>
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label>Ex: revelia, tese incompatível, não utilização de peça padronizada...</label>
+          <textarea id="erros" placeholder="Registre erros graves cometidos ao longo do mês avaliado..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <h2>Pontos de Atenção / Ajustes Necessários</h2>
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label>Feedbacks e orientações para melhoria</label>
+          <textarea id="pontos" placeholder="Indique os ajustes que o redator precisa implementar..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <h2>Recomendação do Avaliador</h2>
+      </div>
+      <div class="section-body">
+        <div class="rec-options" id="recOptions">
+          <label class="rec-option" data-value="manter">
+            <input type="radio" name="recomendacao" value="manter">
+            <div class="rec-radio"></div>
+            <div class="rec-text">Manter</div>
+          </label>
+          <label class="rec-option" data-value="manter-plano">
+            <input type="radio" name="recomendacao" value="manter-plano">
+            <div class="rec-radio"></div>
+            <div class="rec-text">Manter com plano de melhoria com tempo definido</div>
+          </label>
+          <label class="rec-option" data-value="remanejar">
+            <input type="radio" name="recomendacao" value="remanejar">
+            <div class="rec-radio"></div>
+            <div class="rec-text">Remanejar para atividade compatível</div>
+          </label>
+          <label class="rec-option" data-value="avaliar-retirada">
+            <input type="radio" name="recomendacao" value="avaliar-retirada">
+            <div class="rec-radio"></div>
+            <div class="rec-text">Avaliar retirada</div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-outline" onclick="resetForm()">Limpar</button>
+      <button class="btn btn-print" onclick="window.print()">Imprimir</button>
+      <button class="btn btn-primary" onclick="submitForm()">Finalizar Avaliação</button>
+    </div>
+
+  </div>
+
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-card">
+      <div class="big-grade" id="resultGrade" style="color:#2563c7">—</div>
+      <div class="big-score" id="resultScore">0 / 75</div>
+      <div class="big-label" id="resultLabel">—</div>
+      <div class="redator-name" id="resultName"></div>
+      <div class="result-divider"></div>
+      <div class="result-breakdown" id="resultBreakdown"></div>
+      <button class="close-btn" onclick="closeResult()">Fechar</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // State
+  const scores = {
+    1: [0, 0, 0],
+    2: [0, 0, 0],
+    3: [0, 0, 0],
+    4: [0, 0, 0],
+    5: [0]
+  };
+
+  const gradeMap = [
+    { min: 65, max: 75, letter: 'A', label: 'Excelente', color: '#1a7a4a' },
+    { min: 55, max: 64, letter: 'B', label: 'Bom', color: '#2563c7' },
+    { min: 45, max: 54, letter: 'C', label: 'Abaixo do esperado', color: '#7a5c00' },
+    { min: 35, max: 44, letter: 'D', label: 'Crítico', color: '#b84b2b' },
+    { min: 0,  max: 34, letter: 'E', label: 'Inapto', color: '#c0392b' }
+  ];
+
+  function getGrade(total) {
+    return gradeMap.find(g => total >= g.min && total <= g.max) || gradeMap[4];
+  }
+
+  function subtotal(group) {
+    return scores[group].reduce((a, b) => a + b, 0);
+  }
+
+  function totalScore() {
+    return [1,2,3,4,5].reduce((sum, g) => sum + subtotal(g), 0);
+  }
+
+  function updateUI() {
+    const total = totalScore();
+    const grade = getGrade(total);
+
+    // Header
+    document.getElementById('headerScore').textContent = total;
+    document.getElementById('headerScore').style.color = grade.color;
+    const headerGradeEl = document.getElementById('headerGrade');
+    headerGradeEl.textContent = grade.letter + ' · ' + grade.label;
+    headerGradeEl.style.background = grade.color;
+
+    // Subtotals & bars
+    const maxes = {1:15, 2:15, 3:15, 4:15, 5:5};
+    [1,2,3,4,5].forEach(g => {
+      const st = subtotal(g);
+      const mx = maxes[g];
+      document.getElementById('sub' + g).textContent = st + ' / ' + mx;
+      document.getElementById('bar' + g).style.width = (st / mx * 100) + '%';
+    });
+
+    // Grade table active
+    ['A','B','C','D','E'].forEach(l => {
+      const el = document.getElementById('grade' + l);
+      if(el) {
+          if(l === grade.letter) {
+              el.classList.add('active');
+          } else {
+              el.classList.remove('active');
+          }
+      }
+    });
+  }
+
+  // Build star buttons
+  document.querySelectorAll('.stars').forEach(container => {
+    // Evitar duplicação caso o script rode duas vezes no CMS
+    if(container.innerHTML.trim() !== "") return; 
+    
+    const group = parseInt(container.dataset.group);
+    const index = parseInt(container.dataset.index);
+    for (let v = 1; v <= 5; v++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'star-btn';
+      btn.textContent = v;
+      btn.dataset.value = v;
+      btn.addEventListener('click', () => {
+        const prev = scores[group][index];
+        scores[group][index] = (prev === v) ? 0 : v;
+        updateStarUI(container, group, index);
+        updateUI();
+      });
+      container.appendChild(btn);
+    }
+  });
+
+  function updateStarUI(container, group, index) {
+    const val = scores[group][index];
+    container.querySelectorAll('.star-btn').forEach(btn => {
+      const v = parseInt(btn.dataset.value);
+      btn.className = 'star-btn';
+      if (v === val) btn.classList.add('selected-' + v);
+    });
+  }
+
+  // Recomendação
+  document.querySelectorAll('.rec-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.rec-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      const radio = opt.querySelector('input');
+      if(radio) radio.checked = true;
+    });
+  });
+
+  function resetForm() {
+    if (!confirm('Limpar todos os dados do formulário?')) return;
+    [1,2,3,4,5].forEach(g => { scores[g] = scores[g].map(() => 0); });
+    document.querySelectorAll('.stars').forEach(c => {
+      c.querySelectorAll('.star-btn').forEach(b => b.className = 'star-btn');
+    });
+    document.querySelectorAll('input[type=text], input[type=month], textarea').forEach(el => el.value = '');
+    document.querySelectorAll('.rec-option').forEach(o => o.classList.remove('selected'));
+    document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+    updateUI();
+  }
+
+  function submitForm() {
+    const total = totalScore();
+    const grade = getGrade(total);
+    const redatorEl = document.getElementById('redator');
+    const redator = redatorEl && redatorEl.value ? redatorEl.value : 'Redator não informado';
+    
+    const mesAnoEl = document.getElementById('mesAno');
+    const mesAno = mesAnoEl ? mesAnoEl.value : '';
+
+    document.getElementById('resultGrade').textContent = grade.letter;
+    document.getElementById('resultGrade').style.color = grade.color;
+    document.getElementById('resultScore').textContent = total + ' / 75 pontos';
+    document.getElementById('resultLabel').textContent = grade.label;
+    
+    let mesFormatado = '';
+    if(mesAno) {
+        // Garantir que a data seja lida corretamente ajustando o timezone
+        const [ano, mes] = mesAno.split('-');
+        const data = new Date(ano, mes - 1);
+        mesFormatado = ' · ' + data.toLocaleDateString('pt-BR', {month:'long', year:'numeric'});
+    }
+    document.getElementById('resultName').textContent = redator + mesFormatado;
+
+    const breakdown = [
+      { label: 'Técnica Jurídica', val: subtotal(1), max: 15 },
+      { label: 'Aderência aos Modelos', val: subtotal(2), max: 15 },
+      { label: 'Qualidade da Escrita', val: subtotal(3), max: 15 },
+      { label: 'Personalização', val: subtotal(4), max: 15 },
+      { label: 'Evolução Mensal', val: subtotal(5), max: 5 },
+    ];
+    document.getElementById('resultBreakdown').innerHTML = breakdown.map(b =>
+      `<div class="rb-item">${b.label}: <span>${b.val}/${b.max}</span></div>`
+    ).join('');
+
+    document.getElementById('resultOverlay').classList.add('visible');
+  }
+
+  function closeResult() {
+    document.getElementById('resultOverlay').classList.remove('visible');
+  }
+
+  // Init
+  updateUI();
+</script>
